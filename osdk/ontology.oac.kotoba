@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-0210
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.ncoadminisco0210.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-0210")
+  (:iri-base "https://itonami.cloud/ns/nco-admin-isco-0210#")
+
+  (class :nco-admin-isco-0210/TrainingSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:nco-admin-isco-0210/DomainGovernedArtifact])
+    (:primary-key :nco-admin-isco-0210/scheduleId)
+    (:required [:nco-admin-isco-0210/scheduleId :nco-admin-isco-0210/courseName :nco-admin-isco-0210/scheduledDate :nco-admin-isco-0210/durationMinutes :nco-admin-isco-0210/enrollmentCount :nco-admin-isco-0210/isActive])
+    (:invariant "The advisor must never bypass the governor gate; all decisions route through the :advise -> :govern -> :decide StateGraph path.")
+    (:meaning "The advisor actor that processes intake requests, drafts correspondence, and prepares readiness reports for governor review."))
+
+  (class :nco-admin-isco-0210/ReadinessReport
+    (:extends [:kotoba/Resource])
+    (:implements [:nco-admin-isco-0210/DomainGovernedArtifact])
+    (:primary-key :nco-admin-isco-0210/reportId)
+    (:required [:nco-admin-isco-0210/reportId :nco-admin-isco-0210/reportingPeriod :nco-admin-isco-0210/overallReadinessScore :nco-admin-isco-0210/personnelAvailable :nco-admin-isco-0210/submittedAt :nco-admin-isco-0210/isApproved :nco-admin-isco-0210/scheduleId])
+    (:invariant "No action may reach :commit without passing through :govern; the governor holds any request that exceeds policy thresholds or lacks required")
+    (:meaning "The governor actor that enforces policy rules, gates approvals, and routes requests to :commit or :hold based on decision thresholds."))
+
+  (class :nco-admin-isco-0210/CorrespondenceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:nco-admin-isco-0210/DomainGovernedArtifact])
+    (:primary-key :nco-admin-isco-0210/correspondenceId)
+    (:required [:nco-admin-isco-0210/correspondenceId :nco-admin-isco-0210/subjectLine :nco-admin-isco-0210/recipientOffice :nco-admin-isco-0210/draftedAt :nco-admin-isco-0210/filedAt :nco-admin-isco-0210/isArchived])
+    (:invariant "Store records are append-only; no existing record may be mutated or deleted, only new entries may be added.")
+    (:meaning "The Datomic-backed append-only store that persists all ontology objects and audit ledger entries via langchain-store EDN-blob codec."))
+
+  (class :nco-admin-isco-0210/LeaveRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:nco-admin-isco-0210/DomainGovernedArtifact])
+    (:primary-key :nco-admin-isco-0210/requestId)
+    (:required [:nco-admin-isco-0210/requestId :nco-admin-isco-0210/requesterId :nco-admin-isco-0210/startDate :nco-admin-isco-0210/endDate :nco-admin-isco-0210/totalDays :nco-admin-isco-0210/governorDecision :nco-admin-isco-0210/policyId])
+    (:invariant "The actor must use a genuinely compiled StateGraph (not a stub); run-request! must invoke the real graph execution path.")
+    (:meaning "The top-level actor orchestrator that manages the compiled kotoba-lang/langgraph StateGraph lifecycle and coordinates advisor-governor inter"))
+
+  (class :nco-admin-isco-0210/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:nco-admin-isco-0210/DomainGovernedArtifact])
+    (:primary-key :nco-admin-isco-0210/ledgerEntryId)
+    (:required [:nco-admin-isco-0210/ledgerEntryId :nco-admin-isco-0210/actorId :nco-admin-isco-0210/graphState :nco-admin-isco-0210/recordedAt :nco-admin-isco-0210/payloadHash :nco-admin-isco-0210/isImmutable :nco-admin-isco-0210/correspondenceId :nco-admin-isco-0210/reportId])
+    (:invariant "Physics specifications must be validated against the robotics process solver before any physical measurement or evidence collection is permi")
+    (:meaning "The physics.edn specification that defines process-physics solvers and probes for the physical-AI bot integration layer."))
+
+  (class :nco-admin-isco-0210/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:nco-admin-isco-0210/DomainGovernedArtifact])
+    (:primary-key :nco-admin-isco-0210/policyId)
+    (:required [:nco-admin-isco-0210/policyId :nco-admin-isco-0210/policyName :nco-admin-isco-0210/appliesToState :nco-admin-isco-0210/decisionThreshold :nco-admin-isco-0210/isActive :nco-admin-isco-0210/lastModifiedAt :nco-admin-isco-0210/requestId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A policy rule enforced by the NCO Admin Governor to gate actor decisions and approvals."))
+
+  (relation :nco-admin-isco-0210/trainingScheduleHasReadinessImpact
+    (:from :nco-admin-isco-0210/TrainingSchedule)
+    (:to :nco-admin-isco-0210/ReadinessReport)
+    (:foreign-key :nco-admin-isco-0210/scheduleId))
+
+  (relation :nco-admin-isco-0210/correspondenceRecordFiledUnder
+    (:from :nco-admin-isco-0210/CorrespondenceRecord)
+    (:to :nco-admin-isco-0210/AuditLedgerEntry)
+    (:foreign-key :nco-admin-isco-0210/correspondenceId))
+
+  (relation :nco-admin-isco-0210/leaveRequestGovernedBy
+    (:from :nco-admin-isco-0210/LeaveRequest)
+    (:to :nco-admin-isco-0210/GovernorPolicy)
+    (:foreign-key :nco-admin-isco-0210/requestId))
+
+  (relation :nco-admin-isco-0210/readinessReportAuditedBy
+    (:from :nco-admin-isco-0210/ReadinessReport)
+    (:to :nco-admin-isco-0210/AuditLedgerEntry)
+    (:foreign-key :nco-admin-isco-0210/reportId))
+
+  (relation :nco-admin-isco-0210/governorPolicyEnforcedOn
+    (:from :nco-admin-isco-0210/GovernorPolicy)
+    (:to :nco-admin-isco-0210/LeaveRequest)
+    (:foreign-key :nco-admin-isco-0210/policyId))
+
+  (action :nco-admin-isco-0210/submit-training-enrollment
+    (:target :nco-admin-isco-0210/TrainingSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a training schedule entry and triggers the intake-to-advise actor pipeline for enrollment processing."))
+
+  (action :nco-admin-isco-0210/file-readiness-report
+    (:target :nco-admin-isco-0210/ReadinessReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a new administrative readiness report to the governor for approval gating and audit ledger recording."))
+
+  (action :nco-admin-isco-0210/draft-correspondence
+    (:target :nco-admin-isco-0210/CorrespondenceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new administrative correspondence draft through the advisor actor and logs the creation to the audit ledger."))
+
+  (action :nco-admin-isco-0210/intake-leave-request
+    (:target :nco-admin-isco-0210/LeaveRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Accepts a new leave request into the governor-gated pipeline for policy evaluation and decision routing."))
+
+  (action :nco-admin-isco-0210/seal-audit-entry
+    (:target :nco-admin-isco-0210/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an audit ledger entry as immutable after the actor pipeline has completed its decision cycle."))
+
+  (action :nco-admin-isco-0210/update-governor-policy
+    (:target :nco-admin-isco-0210/GovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Modifies an existing governor policy rule including its decision threshold or active state."))
+
+)
