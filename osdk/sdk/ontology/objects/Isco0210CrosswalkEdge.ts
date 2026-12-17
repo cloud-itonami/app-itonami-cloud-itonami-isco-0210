@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernorPolicy } from './GovernorPolicy.js';
+import type { Isco0210ConceptNode } from './Isco0210ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,28 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LeaveRequest {
+export namespace Isco0210CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'endDate'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorDecision'
-    | 'policyId'
-    | 'requesterId'
-    | 'requestId'
-    | 'startDate'
-    | 'totalDays'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingPolicies: GovernorPolicy.ObjectSet;
-    readonly governorPolicy: $SingleLinkAccessor<GovernorPolicy>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco0210ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,15 +58,15 @@ export namespace LeaveRequest {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EndDate'
+     *   display name: 'EgressPermitted'
      */
-    readonly endDate: $PropType['timestamp'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -70,39 +82,33 @@ export namespace LeaveRequest {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorDecision'
+     *   display name: 'MappingRelation'
      */
-    readonly governorDecision: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly policyId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequesterId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requesterId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly requestId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartDate'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly startDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TotalDays'
-     */
-    readonly totalDays: $PropType['integer'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,35 +124,35 @@ export namespace LeaveRequest {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LeaveRequest, LeaveRequest.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco0210CrosswalkEdge, Isco0210CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LeaveRequest.Props = keyof LeaveRequest.Props,
-  > = $Osdk.Instance<LeaveRequest, OPTIONS, K>;
+    K extends keyof Isco0210CrosswalkEdge.Props = keyof Isco0210CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco0210CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LeaveRequest.Props = keyof LeaveRequest.Props,
+    K extends keyof Isco0210CrosswalkEdge.Props = keyof Isco0210CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LeaveRequest extends $ObjectTypeDefinition {
+export interface Isco0210CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LeaveRequest';
-  primaryKeyApiName: 'requestId';
+  apiName: 'Isco0210CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LeaveRequest.ObjectSet;
-    props: LeaveRequest.Props;
-    linksType: LeaveRequest.Links;
-    strictProps: LeaveRequest.StrictProps;
-    requiredProps: 'requestId';
-    apiName: 'LeaveRequest';
-    description: 'An administrative leave request intake record processed through the governor-gated actor pipeline.';
-    displayName: 'Leave Request';
+    objectSet: Isco0210CrosswalkEdge.ObjectSet;
+    props: Isco0210CrosswalkEdge.Props;
+    linksType: Isco0210CrosswalkEdge.Links;
+    strictProps: Isco0210CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco0210CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-0210 concepts to external registries.';
+    displayName: 'ISCO-0210 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -154,19 +160,30 @@ export interface LeaveRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingPolicies: $ObjectMetadata.Link<GovernorPolicy, true>;
-      governorPolicy: $ObjectMetadata.Link<GovernorPolicy, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco0210ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'requestId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +193,15 @@ export interface LeaveRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EndDate'
+       *   display name: 'EgressPermitted'
        */
-      endDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,39 +217,33 @@ export interface LeaveRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorDecision'
+       *   display name: 'MappingRelation'
        */
-      governorDecision: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyId'
+       *   display name: 'OntologyVerificationState'
        */
-      policyId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequesterId'
+       *   display name: 'RepositoryAnchorId'
        */
-      requesterId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestId'
+       *   display name: 'TargetConceptCode'
        */
-      requestId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartDate'
+       *   display name: 'TargetSchemeCode'
        */
-      startDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TotalDays'
-       */
-      totalDays: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,21 +257,21 @@ export interface LeaveRequest extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.LeaveRequest';
+    rid: 'ri.Isco0210CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'requestId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LeaveRequest = {
+export const Isco0210CrosswalkEdge = {
   type: 'object',
-  apiName: 'LeaveRequest',
+  apiName: 'Isco0210CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'requestId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LeaveRequest',
+    rid: 'ri.Isco0210CrosswalkEdge',
   },
-} satisfies LeaveRequest & { internalDoNotUseMetadata: { rid: string } } as LeaveRequest;
+} satisfies Isco0210CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco0210CrosswalkEdge;
